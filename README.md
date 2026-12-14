@@ -1,54 +1,74 @@
-# Which Coffee Drink Are You?
+# ☕ Which Coffee Drink Are You?
 
-A small interactive command-line quiz written in Python. Users answer five questions and receive a coffee-drink personality match based on a weighted scoring system.
+A Russian-language Python command-line quiz inspired by a coffee shop menu. Answer five multiple-choice questions and discover which of five coffee drinks matches your preferences. Each answer awards weighted points, so the result is based on the full set of answers rather than a single choice.
 
-## Features
+**Python 3 · Standard library · CLI · Unit tests**
 
-- Five coffee profiles: espresso, cappuccino, latte, raf and iced latte.
-- Multiple-choice questions with weighted answers.
-- Input validation for menu choices and yes/no prompts.
-- Score aggregation and result selection, including tie handling.
-- A short description and personality traits for the selected drink.
-- Optional export of results to `results.txt`.
-- Option to replay the quiz without restarting the program.
+## Quick start
 
-## Tech stack
+No third-party packages are needed.
 
-- Python 3
-- Standard library only — no third-party packages required.
+```bash
+git clone https://github.com/totoshka5555-max/projectpython.git
+cd projectpython
+python3 quiz.py
+```
 
-## Run locally
+On Windows, use `python quiz.py` if `python3` is unavailable.
 
-1. Install Python 3.
-2. Clone the repository:
-   ```bash
-   git clone https://github.com/totoshka5555-max/projectpython.git
-   ```
-3. Open the project folder and run:
-   ```bash
-   python code
-   ```
-4. Follow the prompts in the terminal.
+### Example result
 
-## How the scoring works
+For a player selecting the first answer to each question:
 
-Each answer adds points to one or more drink profiles. After the final question, the program finds the highest score and displays the matching drink. If multiple drinks share the highest score, the current implementation selects the first one after sorting the tied names alphabetically.
+```text
+Результат для Демо:
+Ты — напиток: Эспрессо
+...
+Таблица набранных баллов:
+  Эспрессо     11
+  Капучино     1
+  Латте        0
+  Раф          0
+  Айс-латте    1
+```
+
+The program also shows a drink description and personality traits. The player can save the result to `results.txt` and replay without restarting.
+
+## How it works
+
+1. **Collect answers:** five questions, each with four options. Invalid input is rejected and prompted again.
+2. **Aggregate scores:** each option adds points to one or more drink profiles.
+3. **Select the result:** the highest-scoring drink wins. If scores tie, the first name in alphabetical order wins, making the result deterministic.
+4. **Show and export:** display the result and all scores; optionally append an escaped, UTF-8, semicolon-separated row to a local text file.
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| [`quiz.py`](quiz.py) | Quiz data, scoring, input validation, and CLI |
+| [`test_quiz.py`](test_quiz.py) | Automated tests for scoring, validation, export, and the CLI |
+| [`code`](code) | Compatibility launcher for the original `python code` command |
+| [`.gitignore`](.gitignore) | Excludes generated results and Python cache files |
+
+## Tests
+
+Run the standard-library test suite:
+
+```bash
+python3 -m unittest -v
+```
+
+The tests cover all 1,024 possible answer combinations, tie handling, invalid inputs, UTF-8 result export, replay, and both command-line entry points.
 
 ## Concepts demonstrated
 
-- Lists and nested dictionaries
-- Functions and modular program structure
-- `for` and `while` loops
-- Conditional logic and input validation
-- String methods and sets
-- File writing with UTF-8 encoding
-- Basic scoring and result aggregation
+- Lists and nested dictionaries for structured quiz data
+- Weighted scoring and deterministic result selection
+- Functions, loops, conditional logic, and input validation
+- Local file I/O with Python's `csv` and `pathlib` modules
+- Automated unit and command-line integration tests using `unittest`
 
-## Project status
-
-An educational Python console project. It does not use a web interface, external APIs or third-party dependencies.
+This is an educational Python fundamentals project, not a scientific personality assessment or a production service. No network connection, accounts, or APIs are required to run it.
 
 ---
-
-**Project type:** Python fundamentals / CLI application  
-**Repository:** [totoshka5555-max/projectpython](https://github.com/totoshka5555-max/projectpython)
+Built as a small Python console project.
